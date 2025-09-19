@@ -1,0 +1,34 @@
+{
+  "name": "microservice-architecture",
+  "version": "1.0.0",
+  "description": "Complete microservice architecture with Order, Payment, and Notification services",
+  "main": "index.js",
+  "scripts": {
+    "start:infrastructure": "docker-compose up -d",
+    "stop:infrastructure": "docker-compose down",
+    "test:integration": "node test-integration.js",
+    "install:all": "cd order-service && npm install && cd ../payment-service && npm install && cd ../notification-service && npm install",
+    "start:order": "cd order-service && npm run start:dev",
+    "start:payment": "cd payment-service && npm run start:dev", 
+    "start:notification": "cd notification-service && npm run start:dev",
+    "build:all": "cd order-service && npm run build && cd ../payment-service && npm run build && cd ../notification-service && npm run build"
+  },
+  "keywords": [
+    "microservice",
+    "nestjs",
+    "postgresql",
+    "rabbitmq",
+    "sequelize",
+    "docker",
+    "event-driven"
+  ],
+  "author": "Microservice Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "axios": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}
