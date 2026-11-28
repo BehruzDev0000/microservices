@@ -1,4 +1,6 @@
-# Microservice Architecture with Docker
+# Order, Payment and Notification Services
+
+Start with the [local setup](#quick-start-with-docker), then follow the [order-flow walkthrough](#test-complete-order-flow) to make an order, submit a payment and check notifications.
 
 ## Project Overview
 
@@ -59,11 +61,9 @@ Each service has its own PostgreSQL database and communicates via RabbitMQ event
 ### Step 1: Start Docker Infrastructure
 
 ```bash
-# Navigate to project directory
-cd microservice
-
-# Start all infrastructure services
-docker-compose up -d
+git clone https://github.com/BehruzDev0000/microservices.git
+cd microservices
+docker compose up -d
 ```
 
 This will start:
@@ -75,7 +75,7 @@ This will start:
 
 ```bash
 # Check all containers are running
-docker-compose ps
+docker compose ps
 
 # You should see 5 services running:
 # - microservice-order-db-1 (PostgreSQL on port 5435)
@@ -213,6 +213,8 @@ GET http://localhost:3003/notifications/user/1
 ## Testing the System
 
 ### Test Complete Order Flow
+
+Run these requests after starting all three services. In the payment request, replace the example `orderId` with the ID returned by the order service. Check the payment response and query notifications for the same user.
 
 ```bash
 # 1. Create an order
